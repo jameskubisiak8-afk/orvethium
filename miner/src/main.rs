@@ -5,7 +5,7 @@ use orvethium_core::{validate_address, Block, Pow, COIN};
 use serde_json::Value;
 use std::{
     fs,
-    io::Write,
+    io::{Read, Write},
     net::SocketAddr,
     sync::{
         atomic::{AtomicBool, AtomicU64, Ordering},
@@ -44,6 +44,9 @@ enum Command {
         /// Stop after this many submissions observed on the node's active chain.
         #[arg(long, value_parser=clap::value_parser!(u64).range(1..))]
         blocks: Option<u64>,
+        /// Stop when a supervising application's input pipe closes.
+        #[arg(long)]
+        stop_on_stdin_close: bool,
     },
     /// Show confirmed coinbase payments to this address on the selected chain.
     History {
@@ -336,6 +339,7 @@ fn main() -> Result<()> {
             memory_mib,
             max_temp,
             blocks,
+            stop_on_stdin_close,
         } => {
             ensure!(validate_address(&address), "invalid testnet address");
             ensure!(
@@ -358,6 +362,15 @@ fn main() -> Result<()> {
                 job: Arc::new(RwLock::new((0, None))),
                 events,
             });
+            if stop_on_stdin_close {
+                let running = Arc::clone(&workers.running);
+                thread::spawn(move || {
+                    let mut buffer = [0; 64];
+                    let mut stdin = std::io::stdin().lock();
+                    while matches!(stdin.read(&mut buffer), Ok(n) if n > 0) {}
+                    running.store(false, Ordering::Release);
+                });
+            }
             let stop = Arc::clone(&workers.running);
             ctrlc::set_handler(move || stop.store(false, Ordering::Release))?;
             println!("Foreground testnet mining enabled for {address}. {threads} worker(s), {cpu_percent}% CPU per worker. Ctrl+C to stop.");
