@@ -1,0 +1,16 @@
+[package]
+name = "orvethium-miner"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+orvethium-core = { path = "../core" }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+ctrlc = "3"
+serde_json = "1"
+ureq = { version = "2.12", features = ["json"], default-features = false }
+
+[dev-dependencies]
+tiny_http = "0.12"
