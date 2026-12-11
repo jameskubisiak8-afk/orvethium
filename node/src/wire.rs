@@ -130,6 +130,24 @@ mod tests {
         }
     }
     #[tokio::test]
+    async fn mutated_inventory_frames_only_decode_to_bounded_valid_queries() {
+        let protocol = StreamProtocol::new("/orvethium/testnet/sync/1");
+        let original = serde_json::to_vec(&Query::Next {
+            locator: vec!["a".repeat(64)],
+        })
+        .unwrap();
+        for index in 0..original.len() {
+            // Deterministic byte mutations keep parser regression runs reproducible.
+            for byte in [0, b'"', b'[', b'}', b'0', b'x', 0xff] {
+                let mut bytes = original.clone();
+                bytes[index] = byte;
+                if let Ok(parsed) = Codec.read_request(&protocol, &mut Cursor::new(bytes)).await {
+                    assert!(parsed.valid());
+                }
+            }
+        }
+    }
+    #[tokio::test]
     async fn rejects_oversized_response_even_if_json_prefix_is_valid() {
         let mut bytes = br#"{"Next":null}"#.to_vec();
         bytes.resize(MAX_BODY + 1, b' ');

@@ -165,6 +165,30 @@ mod tests {
     }
 
     #[test]
+    fn failed_disk_commit_keeps_tip_and_utxos_atomic() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("chain.sqlite");
+        let mut ledger = Ledger::open(&path).unwrap();
+        let blocks: Vec<Block> =
+            serde_json::from_str(include_str!("../../tests/fixtures/three-node-blocks.json"))
+                .unwrap();
+        let first = &blocks[0];
+        let genesis = ledger.chain.tip().id();
+        ledger.db.execute_batch("CREATE TRIGGER fail_insert BEFORE INSERT ON blocks BEGIN SELECT RAISE(ABORT, 'test write failure'); END;").unwrap();
+        assert!(ledger.accept_block(first.clone()).is_err());
+        assert_eq!(ledger.chain.tip().id(), genesis);
+        assert_eq!(ledger.chain.supply(), 0);
+        assert!(ledger.chain.utxos(&first.miner).is_empty());
+        ledger.db.execute_batch("DROP TRIGGER fail_insert").unwrap();
+        assert_eq!(ledger.accept_block(first.clone()).unwrap(), first.id());
+        let mut mismatched = first.clone();
+        mismatched.reward += 1;
+        assert!(ledger.accept_block(mismatched).is_err());
+        drop(ledger);
+        assert_eq!(Ledger::open(&path).unwrap().chain.tip().id(), first.id());
+    }
+
+    #[test]
     fn refuses_incomplete_or_corrupt_database() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("chain.sqlite");
