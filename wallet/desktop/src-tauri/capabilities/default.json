@@ -1,6 +1,11 @@
 {
   "identifier": "desktop-main",
   "description": "File picker for encrypted wallet backups",
-  "windows": ["main"],
-  "permissions": ["core:default", "dialog:allow-open", "dialog:allow-save"]
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "dialog:allow-open",
+    "dialog:allow-save"
+  ]
 }

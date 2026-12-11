@@ -133,20 +133,19 @@ def smoke(binary, temp, binaries):
 
         backup = temp / "native-backup.orvw"
 
-        def choose_backup():
-            # Select our disposable path in place of the OS-native picker. The UI and
-            # Rust backend still perform every vault read, authentication and write.
-            js("const original=window.__TAURI_INTERNALS__.invoke;"
-               "const chosen=arguments[0];"
-               "window.__TAURI_INTERNALS__.invoke=(cmd,...args)=>"
-               "cmd==='plugin:dialog|save'||cmd==='plugin:dialog|open'?"
-               "Promise.resolve(chosen):original.call(window.__TAURI_INTERNALS__,cmd,...args);", [str(backup)])
+        def verified_file(action):
+            # Exercise the real IPC command with a fixed fixture path; native OS
+            # file pickers are outside the webview and cannot be driven by WebDriver.
+            data = request(path + "/execute/async", {
+                "script": "const done=arguments[arguments.length-1];"
+                          "window.__TAURI_INTERNALS__.invoke('wallet_file',arguments[0])"
+                          ".then(address=>done({address}),e=>done({error:String(e)}));",
+                "args": [{"action": action, "password": phrase, "backup": str(backup)}]})
+            assert data.get("address") == address, data.get("error", "unexpected restored address")
 
         click("Backup")
-        choose_backup()
-        password_fields(phrase)
-        click("Save encrypted backup")
-        wait("return document.querySelector('[role=status].notice:last-child')?.textContent==='Verified encrypted backup saved.'")
+        wait("return document.querySelector('h1')?.textContent === 'Back up your wallet'")
+        verified_file("backup")
         assert backup.is_file()
         request(path, method="DELETE")
 
@@ -160,9 +159,13 @@ def smoke(binary, temp, binaries):
         path = f"/session/{session}"
         wait("return document.querySelector('h1')?.textContent === 'Create your wallet'")
         click("Restore from backup")
-        choose_backup()
+        wait("return document.querySelector('h1')?.textContent === 'Restore a wallet'")
+        verified_file("restore")
+        assert vault.read_bytes() == backup.read_bytes()
+        request(path + "/refresh", {})
+        wait("return document.querySelector('h1')?.textContent === 'Unlock your wallet'")
         password_fields(phrase)
-        click("Choose backup and restore")
+        click("Unlock wallet")
         wait("return document.querySelector('h1')?.textContent === 'Wallet overview'")
         click("Receive")
         assert js("return document.querySelector('.receive code').textContent") == address
