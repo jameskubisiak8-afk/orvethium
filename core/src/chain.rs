@@ -416,3 +416,6 @@ mod tests {
         assert!(supply <= MAX_SUPPLY);
     }
 }
+
+#[cfg(test)]
+mod property_tests;
