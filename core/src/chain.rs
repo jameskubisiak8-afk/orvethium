@@ -149,7 +149,7 @@ impl Chain {
         if header.height == 0 {
             return INITIAL_DIFFICULTY;
         }
-        if header.height % RETARGET != 0 {
+        if !header.height.is_multiple_of(RETARGET) {
             return header.difficulty;
         }
         let first = self.back(parent, RETARGET - 1);
