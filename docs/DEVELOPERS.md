@@ -42,6 +42,18 @@ cargo run -p orvethium-wallet -- --file alice.orvw balance
 
 Run the bounded miner again to confirm the payment. Use the miner's `history --address YOUR_ADDRESS` command to see active-chain rewards. Continuous foreground mining stops on Ctrl+C. The CLI provides optional memory and CPU temperature limits.
 
+## Mining dashboard
+
+Start the local node, build the miner, and serve the bundled React controls from the repository.
+
+```sh
+cargo build --locked -p orvethium-miner
+cd miner/dashboard
+npm ci && npm run build && npm start
+```
+
+Open the printed local URL, set an address and resource limits, then start the miner explicitly. Stop the session from the dashboard or shut down the foreground server.
+
 ## Run Orvethium Scan
 
 ```sh
@@ -50,7 +62,7 @@ npm ci
 npm run dev
 ```
 
-Open the displayed local URL and choose Explorer. The development and preview servers proxy /api to the local node. For a static deployment, serve the site and a read-only explorer API from the same origin. Keep the full node RPC on loopback.
+Open the displayed local URL and choose Explorer. The development and preview servers proxy /api to the local node. The public GitHub Pages site starts with a labeled capture of the verified two-block session. Select **My local node** to request live read-only data from 127.0.0.1:18731. Other static deployments can proxy a read-only explorer API at the same origin. Keep the full node RPC on loopback.
 
 ## Desktop wallet
 

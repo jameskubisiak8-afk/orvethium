@@ -37,6 +37,21 @@ jobs:
         with:
           name: orvethium-website
           path: website/dist/
+  miner-dashboard:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm run build && npm test
+        working-directory: miner/dashboard
+      - name: Package the local dashboard
+        run: tar -C miner/dashboard -czf orvethium-miner-dashboard.tar.gz server.mjs dist README.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: miner-dashboard
+          path: orvethium-miner-dashboard.tar.gz
   desktop:
     runs-on: ubuntu-24.04
     steps:

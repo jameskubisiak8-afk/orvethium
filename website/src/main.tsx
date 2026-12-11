@@ -205,7 +205,19 @@ function Mining() {
           </p>
         )}
       </div>
-      <h2>Run a session</h2>
+      <h2>Open the local mining dashboard</h2>
+      <p>
+        Build the Rust miner and start the dashboard on your computer. Open its
+        printed loopback URL, enter your receiving address, then choose Start
+        mining. The dashboard opens idle and displays the running worker’s hash
+        rate and active-chain rewards.
+      </p>
+      <Code>
+        {
+          "cargo build --locked -p orvethium-miner\ncd miner/dashboard\nnpm ci && npm run build && npm start"
+        }
+      </Code>
+      <h2>Run a terminal session</h2>
       <p>
         Start the node, then run the generated command from the repository. The
         miner displays its hash rate, current difficulty, accepted blocks, and
@@ -230,8 +242,14 @@ function WalletPage() {
         through your own local node.
       </p>
       <div className="actions">
-        <a className="primary" href={github + "/releases/tag/v0.1.0-testnet.1"}>
-          <ArrowDownToLine size={16} /> Wallet downloads
+        <a
+          className="primary"
+          href={
+            github +
+            "/releases/download/v0.1.0-testnet.1/orvethium-wallet_0.1.0_amd64.deb"
+          }
+        >
+          <ArrowDownToLine size={16} /> Download for Ubuntu x86-64
         </a>
         <a className="secondary" href={github + "/tree/main/wallet"}>
           Wallet source <ExternalLink size={15} />

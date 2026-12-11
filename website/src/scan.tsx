@@ -79,8 +79,10 @@ async function read<T>(
   return (await res.json()) as T;
 }
 function useSnapshot(source: Source) {
-  const [data, set] = useState<Snapshot | null>(null);
-  const [error, fail] = useState(false);
+  const [result, setResult] = useState<{
+    source: Source;
+    data: Snapshot | null;
+  } | null>(null);
   useEffect(() => {
     const c = new AbortController();
     let timer: ReturnType<typeof setTimeout>;
@@ -93,13 +95,11 @@ function useSnapshot(source: Source) {
           read<string[]>(source, "peers", c.signal),
         ]);
         if (!c.signal.aborted) {
-          set({ status, blocks, txs, peers });
-          fail(false);
+          setResult({ source, data: { status, blocks, txs, peers } });
         }
       } catch {
         if (!c.signal.aborted) {
-          set(null);
-          fail(true);
+          setResult({ source, data: null });
         }
       }
       if (!c.signal.aborted && source === "node")
@@ -111,18 +111,17 @@ function useSnapshot(source: Source) {
       clearTimeout(timer);
     };
   }, [source]);
-  return { data, error };
+  return {
+    data: result?.source === source ? result.data : null,
+    error: result?.source === source && result.data === null,
+  };
 }
 export function Scan({ stats, query }: { stats: boolean; query: string }) {
-  const [source, select] = useState<Source>(() =>
-    sessionStorage.getItem("orvt-scan-source") === "recorded"
-      ? "recorded"
-      : sessionStorage.getItem("orvt-scan-source") === "node"
-        ? "node"
-        : hosted
-          ? "recorded"
-          : "node",
-  );
+  const [source, select] = useState<Source>(() => {
+    const previous = sessionStorage.getItem("orvt-scan-source");
+    if (previous === "recorded" || previous === "node") return previous;
+    return hosted ? "recorded" : "node";
+  });
   const { data, error } = useSnapshot(source);
   const [term, setTerm] = useState(query);
   const [found, setFound] = useState<Detail | null>(null);

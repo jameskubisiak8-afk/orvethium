@@ -20,7 +20,7 @@ The default node is `http://127.0.0.1:18731`. Set `--node http://127.0.0.1:PORT`
 
 ## Desktop
 
-Install Rust, Node.js 22.12 or newer, npm and the [Tauri platform prerequisites](https://v2.tauri.app/start/prerequisites/). On Linux the native webview uses GTK 3 and WebKitGTK 4.1. From the repository root:
+Install Rust, Node.js 22.12 or newer, npm and the [Tauri platform prerequisites](https://v2.tauri.app/start/prerequisites/). On Linux the native webview uses GTK 3 and WebKitGTK 4.1. From the repository root, run the following commands.
 
 ```sh
 cd wallet/desktop

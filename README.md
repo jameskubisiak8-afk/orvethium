@@ -44,6 +44,7 @@ Create a second wallet in a different file and use its address to send a payment
 | --- | --- |
 | Desktop wallet | `cd wallet/desktop && npm ci && npm run tauri dev` |
 | Website and live explorer | `cd website && npm ci && npm run dev` |
+| Local mining dashboard | `cd miner/dashboard && npm ci && npm run build && npm start` |
 | Miner status and limits | `target/debug/orvethium-miner start --help` |
 | Confirmed mining rewards | `target/debug/orvethium-miner history --address YOUR_ADDRESS` |
 
