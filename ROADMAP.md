@@ -32,6 +32,38 @@ See the [public block fixture](tests/fixtures/three-node-blocks.json) and [integ
 
 The release commit passed all 24 Rust tests and all four [GitHub Actions jobs](https://github.com/jameskubisiak8-afk/orvethium/actions/runs/48876361124). The downloaded Linux CLI archive passed fresh mining and recorded replay tests on three nodes. The released desktop package was installed in a clean Ubuntu 24.04 amd64 container and passed native wallet creation, QR, lock, unlock, backup and restore checks.
 
+## Two-host testnet soak · December 11, 2026
+
+**Recovery passed.** Two Ubuntu 24.04.5 KVM guests ran the released Linux node on one physical workstation. Each guest had its own kernel, peer identity and SQLite disk. The guests communicated over a private Ethernet link. Hosting and service charges were **$0**. Local electricity was unmetered.
+
+| Recovery observation | Measured result |
+| --- | --- |
+| Before disconnect | Both peers connected at height 8 |
+| During disconnect | Both processes stayed up with zero peers. A reached height 24 while B held height 8. The link was down for 117.713 s. |
+| After link restoration | Peers rediscovered each other in 15.760 s via the configured bootstrap address. B recovered all 16 missing blocks within 31.311 s of restoration. |
+| Ledger proof | Both reported tip `397b0ac51b8c1f93b767c9b5cd6cc966b9b156e8ad2b83c97d050c3c24e4a66b`, 240 ORVM issued, a 3.75 ORVM recipient balance, and one confirmation for the payment included at height 24. |
+| Restart check | After eight more blocks, both databases passed SQLite integrity checks. Both nodes restarted with their original peer IDs and agreed at height 32. |
+
+**Storage per VM, genesis to height 32.** These are logical file sizes in bytes. The figures were identical on A and B. The checkpointed main file grew **20 KiB** (640 bytes per block over this sample). The live footprint also includes the write-ahead log and shared-memory file.
+
+| Measurement | Genesis | Height 32 | Growth |
+| --- | ---: | ---: | ---: |
+| Checkpointed SQLite main file | 20,480 | 40,960 | +20,480 |
+| Live main file + WAL + SHM | 53,248 | 485,880 | +432,632 |
+| Serialized block bodies in SQLite | 0 | 15,418 | +15,418 |
+
+At height 32, the live WAL accounted for 432,632 bytes and the live SHM file for 32,768 bytes. After checkpointing, the WAL held zero bytes and a 32,768-byte SHM file remained on both guests. VM images, logs and peer keys are outside these figures.
+
+The approved local miner generated **48 real blocks and five signed transfers** with one worker capped at 50% CPU, then stopped. Headers were assigned 60-second intervals for reproducibility. During the experiment only A received block submissions. B obtained the blocks from A over libp2p. [Public workload and hashes](tests/fixtures/soak-v1/metadata.json) · [Recovery measurements](docs/soaks/2026-12-11/recovery.json) · [Timestamped observations](docs/soaks/2026-12-11/recovery-observations.jsonl)
+
+### 24-hour observation window
+
+Started December 11 at **4:10:45 p.m. Central**, with both nodes connected at height 32. The scheduled endpoint is December 12 at **4:10:45 p.m. Central**. The monitor samples both VMs every five minutes and releases the remaining 16 previously mined blocks to A over the window. It checks peer identity, connectivity, tip, height, supply and live storage. [Initial monitor sample and settings](docs/soaks/2026-12-11/monitor-start.json)
+
+On the test workstation, samples are under `.build/soak/results/24h/samples/`. At the end of the window the controller writes `summary.json` and records the measured outcome below in the local checkout. Both node services can stay online afterward. The workstation must stay awake with the project drive mounted. Local shutdown and resume commands are in `.build/soak/README-run.txt`.
+
+<!-- orvethium-soak-pending:20261211T221045Z -->
+
 ## Next engineering milestone
 
-Run an extended multi-host testnet soak. Measure memory and database growth during long syncs and reorganizations, exercise partitions and reconnections across machines, and review the wallet and node threat models independently. Windows and macOS release packaging remain unverified. Production launch requires independent security review, legal review and explicit approval.
+Review the completed observation window, including any missed samples and the height-48 storage delta. A multi-machine WAN test and a competing-branch reorganization soak remain open. Independent wallet and node threat-model review and Windows and macOS release packaging also remain open. Production launch requires independent security review, legal review and explicit approval.

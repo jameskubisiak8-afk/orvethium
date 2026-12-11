@@ -1,0 +1,277 @@
+{
+  "baseline_cold": {
+    "A": {
+      "block_body_bytes": 0,
+      "freelist_pages": 0,
+      "genesis_hash": "92807ac79a09d82953a84a4b683bd0bb84cc01f6dcda46c5539b3b9ee57560f1",
+      "height": 0,
+      "integrity": "ok",
+      "mode": "cold",
+      "network": "orvethium-testnet-v1",
+      "page_count": 5,
+      "page_size": 4096,
+      "storage": {
+        "allocated_bytes": 20480,
+        "db_bytes": 20480,
+        "shm_bytes": 0,
+        "total_bytes": 20480,
+        "wal_bytes": 0
+      },
+      "stored_blocks": 0,
+      "tip_hash": "92807ac79a09d82953a84a4b683bd0bb84cc01f6dcda46c5539b3b9ee57560f1",
+      "utc": "2026-12-11T22:06:33.729+00:00"
+    },
+    "B": {
+      "block_body_bytes": 0,
+      "freelist_pages": 0,
+      "genesis_hash": "92807ac79a09d82953a84a4b683bd0bb84cc01f6dcda46c5539b3b9ee57560f1",
+      "height": 0,
+      "integrity": "ok",
+      "mode": "cold",
+      "network": "orvethium-testnet-v1",
+      "page_count": 5,
+      "page_size": 4096,
+      "storage": {
+        "allocated_bytes": 20480,
+        "db_bytes": 20480,
+        "shm_bytes": 0,
+        "total_bytes": 20480,
+        "wal_bytes": 0
+      },
+      "stored_blocks": 0,
+      "tip_hash": "92807ac79a09d82953a84a4b683bd0bb84cc01f6dcda46c5539b3b9ee57560f1",
+      "utc": "2026-12-11T22:06:34.652+00:00"
+    }
+  },
+  "baseline_live": {
+    "A": {
+      "circulating_veth": 0,
+      "connected_peers": 1,
+      "height": 0,
+      "mode": "live",
+      "peer_id": "12D3KooWDeanvJMRnJHGH4BEaVEniAi2CFenn8h76zu8Cg8j82pP",
+      "peers": [
+        "12D3KooWSdVcSNfEQB8dhqS9Y58QnRr9B1DafyRP46cRidH6V2W9"
+      ],
+      "rss_bytes": 11243520,
+      "storage": {
+        "allocated_bytes": 53248,
+        "db_bytes": 20480,
+        "shm_bytes": 32768,
+        "total_bytes": 53248,
+        "wal_bytes": 0
+      },
+      "tip_hash": "92807ac79a09d82953a84a4b683bd0bb84cc01f6dcda46c5539b3b9ee57560f1",
+      "utc": "2026-12-11T22:06:49.384+00:00"
+    },
+    "B": {
+      "circulating_veth": 0,
+      "connected_peers": 1,
+      "height": 0,
+      "mode": "live",
+      "peer_id": "12D3KooWSdVcSNfEQB8dhqS9Y58QnRr9B1DafyRP46cRidH6V2W9",
+      "peers": [
+        "12D3KooWDeanvJMRnJHGH4BEaVEniAi2CFenn8h76zu8Cg8j82pP"
+      ],
+      "rss_bytes": 11284480,
+      "storage": {
+        "allocated_bytes": 53248,
+        "db_bytes": 20480,
+        "shm_bytes": 32768,
+        "total_bytes": 53248,
+        "wal_bytes": 0
+      },
+      "tip_hash": "92807ac79a09d82953a84a4b683bd0bb84cc01f6dcda46c5539b3b9ee57560f1",
+      "utc": "2026-12-11T22:06:50.304+00:00"
+    }
+  },
+  "boot_fingerprints": {
+    "A": "7088b814b45299a12ffa7ed50b610cc7b160ef503711554416978b871571940a",
+    "B": "5de6401200342ef172c0270ddcc2fe0cded30fe586f1b6e44c522ff8e78117fd"
+  },
+  "completed_utc": "2026-12-11T22:10:36.381+00:00",
+  "confirmed_transaction": {
+    "confirmations": {
+      "A": 1,
+      "B": 1
+    },
+    "txid": "82336af07e1ccc196ae03b7bdb37783917e86618217d3581b6036d0198d076e6"
+  },
+  "elapsed_seconds": 241.867,
+  "final_cold": {
+    "A": {
+      "block_body_bytes": 15418,
+      "freelist_pages": 0,
+      "genesis_hash": "92807ac79a09d82953a84a4b683bd0bb84cc01f6dcda46c5539b3b9ee57560f1",
+      "height": 32,
+      "integrity": "ok",
+      "mode": "cold",
+      "network": "orvethium-testnet-v1",
+      "page_count": 10,
+      "page_size": 4096,
+      "storage": {
+        "allocated_bytes": 73728,
+        "db_bytes": 40960,
+        "shm_bytes": 32768,
+        "total_bytes": 73728,
+        "wal_bytes": 0
+      },
+      "stored_blocks": 32,
+      "tip_hash": "8bab2049ebc878faaf423fcb1747ee2e44c66c63c5ca4ec7af692fa573ba8385",
+      "utc": "2026-12-11T22:10:33.486+00:00"
+    },
+    "B": {
+      "block_body_bytes": 15418,
+      "freelist_pages": 0,
+      "genesis_hash": "92807ac79a09d82953a84a4b683bd0bb84cc01f6dcda46c5539b3b9ee57560f1",
+      "height": 32,
+      "integrity": "ok",
+      "mode": "cold",
+      "network": "orvethium-testnet-v1",
+      "page_count": 10,
+      "page_size": 4096,
+      "storage": {
+        "allocated_bytes": 73728,
+        "db_bytes": 40960,
+        "shm_bytes": 32768,
+        "total_bytes": 73728,
+        "wal_bytes": 0
+      },
+      "stored_blocks": 32,
+      "tip_hash": "8bab2049ebc878faaf423fcb1747ee2e44c66c63c5ca4ec7af692fa573ba8385",
+      "utc": "2026-12-11T22:10:34.424+00:00"
+    }
+  },
+  "final_live": {
+    "A": {
+      "circulating_veth": 32000000000,
+      "connected_peers": 1,
+      "height": 32,
+      "mode": "live",
+      "peer_id": "12D3KooWDeanvJMRnJHGH4BEaVEniAi2CFenn8h76zu8Cg8j82pP",
+      "peers": [
+        "12D3KooWSdVcSNfEQB8dhqS9Y58QnRr9B1DafyRP46cRidH6V2W9"
+      ],
+      "rss_bytes": 282492928,
+      "storage": {
+        "allocated_bytes": 487424,
+        "db_bytes": 20480,
+        "shm_bytes": 32768,
+        "total_bytes": 485880,
+        "wal_bytes": 432632
+      },
+      "tip_hash": "8bab2049ebc878faaf423fcb1747ee2e44c66c63c5ca4ec7af692fa573ba8385",
+      "utc": "2026-12-11T22:10:33.002+00:00"
+    },
+    "B": {
+      "circulating_veth": 32000000000,
+      "connected_peers": 1,
+      "height": 32,
+      "mode": "live",
+      "peer_id": "12D3KooWSdVcSNfEQB8dhqS9Y58QnRr9B1DafyRP46cRidH6V2W9",
+      "peers": [
+        "12D3KooWDeanvJMRnJHGH4BEaVEniAi2CFenn8h76zu8Cg8j82pP"
+      ],
+      "rss_bytes": 282513408,
+      "storage": {
+        "allocated_bytes": 491520,
+        "db_bytes": 20480,
+        "shm_bytes": 32768,
+        "total_bytes": 485880,
+        "wal_bytes": 432632
+      },
+      "tip_hash": "8bab2049ebc878faaf423fcb1747ee2e44c66c63c5ca4ec7af692fa573ba8385",
+      "utc": "2026-12-11T22:10:34.036+00:00"
+    }
+  },
+  "isolated_tips": {
+    "A": {
+      "circulating_veth": 24000000000,
+      "connected_peers": 0,
+      "height": 24,
+      "mode": "live",
+      "peer_id": "12D3KooWDeanvJMRnJHGH4BEaVEniAi2CFenn8h76zu8Cg8j82pP",
+      "peers": [],
+      "rss_bytes": 282308608,
+      "storage": {
+        "allocated_bytes": 380928,
+        "db_bytes": 20480,
+        "shm_bytes": 32768,
+        "total_bytes": 378760,
+        "wal_bytes": 325512
+      },
+      "tip_hash": "397b0ac51b8c1f93b767c9b5cd6cc966b9b156e8ad2b83c97d050c3c24e4a66b",
+      "utc": "2026-12-11T22:09:25.034+00:00"
+    },
+    "B": {
+      "circulating_veth": 8000000000,
+      "connected_peers": 0,
+      "height": 8,
+      "mode": "live",
+      "peer_id": "12D3KooWSdVcSNfEQB8dhqS9Y58QnRr9B1DafyRP46cRidH6V2W9",
+      "peers": [],
+      "rss_bytes": 282193920,
+      "storage": {
+        "allocated_bytes": 172032,
+        "db_bytes": 20480,
+        "shm_bytes": 32768,
+        "total_bytes": 164520,
+        "wal_bytes": 111272
+      },
+      "tip_hash": "4de33a6702ee11fd91d66debf4acea7e837c7ff012888b06d6db59aa234f3578",
+      "utc": "2026-12-11T22:09:25.958+00:00"
+    }
+  },
+  "partition_seconds": 117.713,
+  "peer_return_seconds": 15.76,
+  "recipient_at_recovery_veth": {
+    "A": 375000000,
+    "B": 375000000
+  },
+  "recovered": {
+    "A": {
+      "circulating_veth": 24000000000,
+      "connected_peers": 1,
+      "height": 24,
+      "mode": "live",
+      "peer_id": "12D3KooWDeanvJMRnJHGH4BEaVEniAi2CFenn8h76zu8Cg8j82pP",
+      "peers": [
+        "12D3KooWSdVcSNfEQB8dhqS9Y58QnRr9B1DafyRP46cRidH6V2W9"
+      ],
+      "rss_bytes": 282390528,
+      "storage": {
+        "allocated_bytes": 380928,
+        "db_bytes": 20480,
+        "shm_bytes": 32768,
+        "total_bytes": 378760,
+        "wal_bytes": 325512
+      },
+      "tip_hash": "397b0ac51b8c1f93b767c9b5cd6cc966b9b156e8ad2b83c97d050c3c24e4a66b",
+      "utc": "2026-12-11T22:09:56.343+00:00"
+    },
+    "B": {
+      "circulating_veth": 24000000000,
+      "connected_peers": 1,
+      "height": 24,
+      "mode": "live",
+      "peer_id": "12D3KooWSdVcSNfEQB8dhqS9Y58QnRr9B1DafyRP46cRidH6V2W9",
+      "peers": [
+        "12D3KooWDeanvJMRnJHGH4BEaVEniAi2CFenn8h76zu8Cg8j82pP"
+      ],
+      "rss_bytes": 282431488,
+      "storage": {
+        "allocated_bytes": 385024,
+        "db_bytes": 20480,
+        "shm_bytes": 32768,
+        "total_bytes": 378760,
+        "wal_bytes": 325512
+      },
+      "tip_hash": "397b0ac51b8c1f93b767c9b5cd6cc966b9b156e8ad2b83c97d050c3c24e4a66b",
+      "utc": "2026-12-11T22:09:57.273+00:00"
+    }
+  },
+  "recovery_seconds": 31.311,
+  "release": "v0.1.0-testnet.1",
+  "started_utc": "2026-12-11T22:06:34.514+00:00",
+  "workload_sha256": "50ef4422ed526d3195ebe2deddccc7d91cdcbb93c118c1d89c381c515c20d0e2"
+}
