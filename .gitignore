@@ -1,0 +1,15 @@
+.build/
+target/
+node_modules/
+dist/
+.gen/
+.env
+.env.*
+*.pem
+*.key
+*.wallet
+*.orvw
+*.sqlite*
+*.db*
+*.log
+.DS_Store
