@@ -15,7 +15,7 @@
 - [x] Build the live blockchain explorer and verify search against a persisted ledger.
 - [x] Build the responsive website, protocol documentation and network statistics view.
 - [x] Run automated consensus, storage, networking, mining and wallet security tests.
-- [ ] Publish the verified experimental GitHub prerelease.
+- [x] Publish the [verified experimental GitHub prerelease](https://github.com/jameskubisiak8-afk/orvethium/releases/tag/v0.1.0-testnet.1).
 
 ## Reproducible evidence
 
@@ -29,6 +29,8 @@ The first recorded local session mined two blocks, issued 20 ORVM, and transferr
 | Confirming block | `06b8a7ba45a3fe3a6132038acfaf709a8cb4d1eef097ae7efd949d43a5c477b1` |
 
 See the [public block fixture](tests/fixtures/three-node-blocks.json) and [integration test](scripts/three-node-test.py). The fixture is optional. A new node always starts from empty genesis.
+
+The release commit passed all 24 Rust tests and all four [GitHub Actions jobs](https://github.com/jameskubisiak8-afk/orvethium/actions/runs/48876361124). The downloaded Linux CLI archive passed fresh mining and recorded replay tests on three nodes. The released desktop package was installed in a clean Ubuntu 24.04 amd64 container and passed native wallet creation, QR, lock, unlock, backup and restore checks.
 
 ## Next engineering milestone
 
