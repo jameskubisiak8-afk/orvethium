@@ -1,0 +1,280 @@
+{
+  "captured": "2026-12-11T18:15:57.743820+00:00",
+  "status": {
+    "circulating_veth": 2000000000,
+    "connected_peers": 0,
+    "difficulty": 4,
+    "estimated_halving_seconds": 62999940,
+    "hashrate_hs": 0.23529411764705882,
+    "height": 2,
+    "mempool_count": 0,
+    "network": "Orvethium Experimental Testnet",
+    "next_halving_height": 1050001,
+    "peer_id": "12D3KooWLkUXTr8BQwi6caxAkQPiMGTyaNbZCRAGHDfGCrmr63KW",
+    "tip_hash": "06b8a7ba45a3fe3a6132038acfaf709a8cb4d1eef097ae7efd949d43a5c477b1"
+  },
+  "blocks": [
+    {
+      "difficulty": 4,
+      "hash": "06b8a7ba45a3fe3a6132038acfaf709a8cb4d1eef097ae7efd949d43a5c477b1",
+      "height": 2,
+      "merkle_root": "b4a2ce2bb42fb2144952e09fe6859bd961bad89bb9b12fd0a4132dea9e4bdc35",
+      "miner": "orvt139919769888a87a0df4bc80af32a8e5c28cc236675b37c8daa5f58ca2b8914af",
+      "previous": "9de810e4dcf11f56ec2647677073003a0f74bd12a33de0dc5b2f212ddbe2fbe8",
+      "reward_veth": 1000000416,
+      "timestamp": 1797012567,
+      "transaction_count": 2
+    },
+    {
+      "difficulty": 4,
+      "hash": "9de810e4dcf11f56ec2647677073003a0f74bd12a33de0dc5b2f212ddbe2fbe8",
+      "height": 1,
+      "merkle_root": "14cc284c90b5b272a9ffb37165eeecb5a3afaee7739a3869e69956a9cf5d4934",
+      "miner": "orvt139919769888a87a0df4bc80af32a8e5c28cc236675b37c8daa5f58ca2b8914af",
+      "previous": "92807ac79a09d82953a84a4b683bd0bb84cc01f6dcda46c5539b3b9ee57560f1",
+      "reward_veth": 1000000000,
+      "timestamp": 1797012550,
+      "transaction_count": 1
+    },
+    {
+      "difficulty": 0,
+      "hash": "92807ac79a09d82953a84a4b683bd0bb84cc01f6dcda46c5539b3b9ee57560f1",
+      "height": 0,
+      "merkle_root": "b5d08b33e13a9d534fde8feb53f4a8e7c172a41000440102ba1ffba03a067ed4",
+      "miner": "",
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reward_veth": 0,
+      "timestamp": 1704067200,
+      "transaction_count": 0
+    }
+  ],
+  "transactions": [
+    {
+      "amount_veth": 999999584,
+      "confirmations": 1,
+      "height": 2,
+      "kind": "transfer",
+      "timestamp": 1797012567,
+      "txid": "46fec2d093de6ef52ba272632d4b866564dab06d3e2620b4aacdc02ebc5d09bf"
+    },
+    {
+      "amount_veth": 1000000416,
+      "confirmations": 1,
+      "height": 2,
+      "kind": "coinbase",
+      "timestamp": 1797012567,
+      "txid": "bf63baf8cf9f1906da36d36cdeab507e4941cd1c784201dfac3eace3ad9b4620"
+    },
+    {
+      "amount_veth": 1000000000,
+      "confirmations": 2,
+      "height": 1,
+      "kind": "coinbase",
+      "timestamp": 1797012550,
+      "txid": "14cc284c90b5b272a9ffb37165eeecb5a3afaee7739a3869e69956a9cf5d4934"
+    }
+  ],
+  "peers": [],
+  "details": {
+    "06b8a7ba45a3fe3a6132038acfaf709a8cb4d1eef097ae7efd949d43a5c477b1": {
+      "data": {
+        "coinbase_id": "bf63baf8cf9f1906da36d36cdeab507e4941cd1c784201dfac3eace3ad9b4620",
+        "difficulty": 4,
+        "hash": "06b8a7ba45a3fe3a6132038acfaf709a8cb4d1eef097ae7efd949d43a5c477b1",
+        "height": 2,
+        "merkle_root": "b4a2ce2bb42fb2144952e09fe6859bd961bad89bb9b12fd0a4132dea9e4bdc35",
+        "miner": "orvt139919769888a87a0df4bc80af32a8e5c28cc236675b37c8daa5f58ca2b8914af",
+        "on_active_chain": true,
+        "previous": "9de810e4dcf11f56ec2647677073003a0f74bd12a33de0dc5b2f212ddbe2fbe8",
+        "reward_veth": 1000000416,
+        "timestamp": 1797012567,
+        "transaction_count": 2,
+        "transactions": [
+          "46fec2d093de6ef52ba272632d4b866564dab06d3e2620b4aacdc02ebc5d09bf"
+        ]
+      },
+      "kind": "block"
+    },
+    "14cc284c90b5b272a9ffb37165eeecb5a3afaee7739a3869e69956a9cf5d4934": {
+      "data": {
+        "amount_veth": 1000000000,
+        "confirmations": 2,
+        "height": 1,
+        "kind": "coinbase",
+        "outputs": [
+          {
+            "address": "orvt139919769888a87a0df4bc80af32a8e5c28cc236675b37c8daa5f58ca2b8914af",
+            "value": 1000000000
+          }
+        ],
+        "timestamp": 1797012550,
+        "txid": "14cc284c90b5b272a9ffb37165eeecb5a3afaee7739a3869e69956a9cf5d4934"
+      },
+      "kind": "transaction"
+    },
+    "46fec2d093de6ef52ba272632d4b866564dab06d3e2620b4aacdc02ebc5d09bf": {
+      "data": {
+        "amount_veth": 999999584,
+        "confirmations": 1,
+        "height": 2,
+        "inputs": [
+          {
+            "previous": {
+              "index": 0,
+              "txid": "14cc284c90b5b272a9ffb37165eeecb5a3afaee7739a3869e69956a9cf5d4934"
+            },
+            "signature": "ac05ce56ab38e4080bf663140107ac974741f26575bfe73467617085da21e91648778d0414773df4bd4fac013d06ec1e81c8bb5b42379dc5a51c11d96f88b402"
+          }
+        ],
+        "kind": "transfer",
+        "outputs": [
+          {
+            "address": "orvt18bc6757b0e8e74145125e548279d8064e7435d4fd7faebb8a10cf6051ce0c9a2",
+            "value": 125000000
+          },
+          {
+            "address": "orvt139919769888a87a0df4bc80af32a8e5c28cc236675b37c8daa5f58ca2b8914af",
+            "value": 874999584
+          }
+        ],
+        "timestamp": 1797012567,
+        "txid": "46fec2d093de6ef52ba272632d4b866564dab06d3e2620b4aacdc02ebc5d09bf"
+      },
+      "kind": "transaction"
+    },
+    "92807ac79a09d82953a84a4b683bd0bb84cc01f6dcda46c5539b3b9ee57560f1": {
+      "data": {
+        "coinbase_id": null,
+        "difficulty": 0,
+        "hash": "92807ac79a09d82953a84a4b683bd0bb84cc01f6dcda46c5539b3b9ee57560f1",
+        "height": 0,
+        "merkle_root": "b5d08b33e13a9d534fde8feb53f4a8e7c172a41000440102ba1ffba03a067ed4",
+        "miner": "",
+        "on_active_chain": true,
+        "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "reward_veth": 0,
+        "timestamp": 1704067200,
+        "transaction_count": 0,
+        "transactions": []
+      },
+      "kind": "block"
+    },
+    "9de810e4dcf11f56ec2647677073003a0f74bd12a33de0dc5b2f212ddbe2fbe8": {
+      "data": {
+        "coinbase_id": "14cc284c90b5b272a9ffb37165eeecb5a3afaee7739a3869e69956a9cf5d4934",
+        "difficulty": 4,
+        "hash": "9de810e4dcf11f56ec2647677073003a0f74bd12a33de0dc5b2f212ddbe2fbe8",
+        "height": 1,
+        "merkle_root": "14cc284c90b5b272a9ffb37165eeecb5a3afaee7739a3869e69956a9cf5d4934",
+        "miner": "orvt139919769888a87a0df4bc80af32a8e5c28cc236675b37c8daa5f58ca2b8914af",
+        "on_active_chain": true,
+        "previous": "92807ac79a09d82953a84a4b683bd0bb84cc01f6dcda46c5539b3b9ee57560f1",
+        "reward_veth": 1000000000,
+        "timestamp": 1797012550,
+        "transaction_count": 1,
+        "transactions": []
+      },
+      "kind": "block"
+    },
+    "bf63baf8cf9f1906da36d36cdeab507e4941cd1c784201dfac3eace3ad9b4620": {
+      "data": {
+        "amount_veth": 1000000416,
+        "confirmations": 1,
+        "height": 2,
+        "kind": "coinbase",
+        "outputs": [
+          {
+            "address": "orvt139919769888a87a0df4bc80af32a8e5c28cc236675b37c8daa5f58ca2b8914af",
+            "value": 1000000416
+          }
+        ],
+        "timestamp": 1797012567,
+        "txid": "bf63baf8cf9f1906da36d36cdeab507e4941cd1c784201dfac3eace3ad9b4620"
+      },
+      "kind": "transaction"
+    },
+    "orvt139919769888a87a0df4bc80af32a8e5c28cc236675b37c8daa5f58ca2b8914af": {
+      "data": {
+        "address": "orvt139919769888a87a0df4bc80af32a8e5c28cc236675b37c8daa5f58ca2b8914af",
+        "available_veth": 1875000000,
+        "balance_veth": 1875000000,
+        "pending_in_veth": 0,
+        "pending_out_veth": 0,
+        "transactions": [
+          {
+            "amount_veth": 999999584,
+            "confirmations": 1,
+            "height": 2,
+            "incoming_veth": 874999584,
+            "kind": "transfer",
+            "outgoing_veth": 1000000000,
+            "timestamp": 1797012567,
+            "txid": "46fec2d093de6ef52ba272632d4b866564dab06d3e2620b4aacdc02ebc5d09bf"
+          },
+          {
+            "amount_veth": 1000000416,
+            "confirmations": 1,
+            "height": 2,
+            "incoming_veth": 1000000416,
+            "kind": "coinbase",
+            "outgoing_veth": 0,
+            "timestamp": 1797012567,
+            "txid": "bf63baf8cf9f1906da36d36cdeab507e4941cd1c784201dfac3eace3ad9b4620"
+          },
+          {
+            "amount_veth": 1000000000,
+            "confirmations": 2,
+            "height": 1,
+            "incoming_veth": 1000000000,
+            "kind": "coinbase",
+            "outgoing_veth": 0,
+            "timestamp": 1797012550,
+            "txid": "14cc284c90b5b272a9ffb37165eeecb5a3afaee7739a3869e69956a9cf5d4934"
+          }
+        ],
+        "utxos": [
+          {
+            "index": 1,
+            "txid": "46fec2d093de6ef52ba272632d4b866564dab06d3e2620b4aacdc02ebc5d09bf",
+            "value_veth": 874999584
+          },
+          {
+            "index": 0,
+            "txid": "bf63baf8cf9f1906da36d36cdeab507e4941cd1c784201dfac3eace3ad9b4620",
+            "value_veth": 1000000416
+          }
+        ]
+      },
+      "kind": "address"
+    },
+    "orvt18bc6757b0e8e74145125e548279d8064e7435d4fd7faebb8a10cf6051ce0c9a2": {
+      "data": {
+        "address": "orvt18bc6757b0e8e74145125e548279d8064e7435d4fd7faebb8a10cf6051ce0c9a2",
+        "available_veth": 125000000,
+        "balance_veth": 125000000,
+        "pending_in_veth": 0,
+        "pending_out_veth": 0,
+        "transactions": [
+          {
+            "amount_veth": 999999584,
+            "confirmations": 1,
+            "height": 2,
+            "incoming_veth": 125000000,
+            "kind": "transfer",
+            "outgoing_veth": 0,
+            "timestamp": 1797012567,
+            "txid": "46fec2d093de6ef52ba272632d4b866564dab06d3e2620b4aacdc02ebc5d09bf"
+          }
+        ],
+        "utxos": [
+          {
+            "index": 0,
+            "txid": "46fec2d093de6ef52ba272632d4b866564dab06d3e2620b4aacdc02ebc5d09bf",
+            "value_veth": 125000000
+          }
+        ]
+      },
+      "kind": "address"
+    }
+  }
+}
