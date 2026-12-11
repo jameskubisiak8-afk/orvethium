@@ -13,3 +13,6 @@ dist/
 *.db*
 *.log
 .DS_Store
+
+*.peer-key
+*.lock-wallet
