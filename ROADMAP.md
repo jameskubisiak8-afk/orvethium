@@ -62,6 +62,8 @@ Started December 11 at **4:10:45 p.m. Central**, with both nodes connected at he
 
 On the test workstation, samples are under `.build/soak/results/24h/samples/`. At the end of the window the controller writes `summary.json` and records the measured outcome below in the local checkout. Both node services can stay online afterward. The workstation must stay awake with the project drive mounted. Local shutdown and resume commands are in `.build/soak/README-run.txt`.
 
+**December 12 recovery update.** Both nodes agreed in the first 19 five-minute samples, ending at 5:40 p.m. Central on December 11 at height 33. The next 190 scheduled samples are missing. Both VMs restarted from their existing disks and reconnected at height 33. Monitoring resumed at 9:40 a.m. Central on December 12. A then accepted the 11 scheduled blocks through height 44, and a direct check found both peers connected with the same block hash. This gap leaves uninterrupted 24-hour operation unverified.
+
 <!-- orvethium-soak-pending:20261211T221045Z -->
 
 ## Next engineering milestone
