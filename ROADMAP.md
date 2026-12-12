@@ -105,6 +105,12 @@ Two additional test nodes stayed running across six cuts of their private peer l
 
 For the last four cuts, the nodes alternated accepting existing blocks while disconnected. No test node restarted. At every recovery both retained the original peer identities, agreed on the tip, reported the expected issued supply and showed matching recipient balances. At height 48 the winning recipient held 6.25 ORVM. This test took about two minutes on one physical workstation. [Per-round measurements](docs/soaks/2026-12-12/repeated-partitions.json)
 
+### Native CLI and consensus checks · December 12
+
+Windows Server 2022 x64 and macOS 15 on Apple silicon both built the three release command-line tools. On each platform the encrypted wallet tests passed, the RandomX digest matched the reference vector, and three nodes replayed a signed payment. The nodes also recovered after restart, rejected a damaged test ledger and adopted the higher-work branch. The checks used previously mined blocks. [Native test logs](https://github.com/jameskubisiak8-afk/orvethium/actions/runs/48994073409)
+
+A local consensus test verified delayed RandomX key changes for two competing header histories through height 4,161. It checked the first three rotation boundaries and the surrounding heights on each branch. This test uses header fixtures. The live VM ledger is at block 48.
+
 ## Next engineering milestone
 
 Review both observation windows for missed samples, tip agreement and storage changes. The next network milestone is a WAN test on separate physical machines. Independent wallet and node security review and Windows and macOS release packaging remain open. Production launch requires independent security review, legal review and explicit approval.

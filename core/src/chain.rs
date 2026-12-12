@@ -401,6 +401,38 @@ mod tests {
     use super::*;
 
     #[test]
+    fn delayed_randomx_keys_follow_each_branch() {
+        // Isolate header ancestry from proof generation and ledger state.
+        let mut chain = Chain::new();
+        let genesis = chain.tip().id();
+        for nonce in [1, 2] {
+            let mut parent = genesis.clone();
+            let mut expected = genesis.clone();
+            let mut anchor = genesis.clone();
+            for height in 1..=4161 {
+                let mut entry = chain.blocks[&parent].as_ref().clone();
+                if matches!(height, 64 | 2112 | 4160) {
+                    expected = anchor.clone();
+                }
+                let key = chain.key_after(&entry);
+                assert_eq!(key, expected, "branch {nonce}, height {height}");
+                entry.block.header.height = height;
+                entry.block.header.previous = parent;
+                entry.block.header.nonce = nonce;
+                entry.block.header.pow_key = key.clone();
+                entry.key = key;
+                parent = entry.block.id();
+                if matches!(height, 2048 | 4096) {
+                    anchor = parent.clone();
+                }
+                chain.blocks.insert(parent.clone(), Arc::new(entry));
+            }
+            // The second traversal must use its own ancestors with this tip active.
+            chain.tip = parent;
+        }
+    }
+
+    #[test]
     fn emission_and_overflow() {
         assert_eq!(subsidy(0), 0);
         assert_eq!(subsidy(1), 10 * COIN);
