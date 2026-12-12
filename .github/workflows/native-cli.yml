@@ -1,11 +1,17 @@
-name: Native testnet CLI verification
-on: workflow_dispatch
+name: Native testnet verification
+on:
+  workflow_dispatch:
+    inputs:
+      component:
+        type: choice
+        options: [cli, desktop]
+        default: cli
 permissions:
   contents: read
 
 jobs:
   replay:
-    if: github.event.repository.private == false
+    if: github.event.repository.private == false && inputs.component == 'cli'
     strategy:
       fail-fast: false
       matrix:
@@ -25,3 +31,60 @@ jobs:
           cargo test --release --locked -p orvethium-core pow::tests::randomx_reference_vector
       - name: Replay signed payments, reconnect peers and switch branches
         run: python scripts/three-node-test.py --replay --bin-dir target/release
+
+  desktop:
+    if: github.event.repository.private == false && inputs.component == 'desktop'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            bundle: msi
+          - os: macos-15
+            bundle: app
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 80
+    defaults:
+      run:
+        working-directory: wallet/desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run tauri build -- --bundles ${{ matrix.bundle }} -- --locked
+      - name: Extract the Windows installer and launch the packaged wallet
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $msi = (Get-Item src-tauri/target/release/bundle/msi/*.msi).FullName
+          $extract = Join-Path $env:RUNNER_TEMP 'wallet-extracted'
+          $install = Start-Process msiexec.exe -ArgumentList "/a `"$msi`" /qn TARGETDIR=`"$extract`"" -PassThru -Wait
+          if ($install.ExitCode -ne 0) { throw "MSI extraction failed ($($install.ExitCode))" }
+          $exe = (Get-ChildItem $extract -Recurse -Filter orvethium-desktop.exe).FullName
+          $wallet = Start-Process $exe -PassThru
+          try {
+            if (!$wallet.WaitForInputIdle(30000) -or $wallet.HasExited) { throw "Wallet failed to start" }
+            $deadline = (Get-Date).AddSeconds(30)
+            while ($wallet.MainWindowHandle -eq 0 -and !$wallet.HasExited -and (Get-Date) -lt $deadline) {
+              Start-Sleep -Milliseconds 500
+              $wallet.Refresh()
+            }
+            if ($wallet.MainWindowHandle -eq 0) { throw "No wallet window appeared" }
+          } finally {
+            if (!$wallet.HasExited) { $wallet.Kill(); $wallet.WaitForExit() }
+          }
+      - name: Validate the macOS application bundle and launch the wallet
+        if: runner.os == 'macOS'
+        run: |
+          set -eu
+          app="src-tauri/target/release/bundle/macos/Orvethium Wallet.app"
+          plutil -lint "$app/Contents/Info.plist"
+          exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
+          "$app/Contents/MacOS/$exe" &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          sleep 10
+          kill -0 "$pid"
