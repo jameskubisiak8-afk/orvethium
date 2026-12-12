@@ -1,0 +1,27 @@
+name: Native testnet CLI verification
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: cargo build --release --workspace --locked
+      - name: Verify wallet vaults and recorded RandomX digest
+        run: |
+          cargo test --release --locked -p orvethium-wallet
+          cargo test --release --locked -p orvethium-core pow::tests::randomx_reference_vector
+      - name: Replay signed payments, reconnect peers and switch branches
+        run: python scripts/three-node-test.py --replay --bin-dir target/release
