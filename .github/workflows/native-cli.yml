@@ -26,6 +26,7 @@ jobs:
           python-version: '3.12'
       - run: cargo build --release --workspace --locked
       - name: Verify wallet vaults and recorded RandomX digest
+        shell: bash
         run: |
           cargo test --release --locked -p orvethium-wallet
           cargo test --release --locked -p orvethium-core pow::tests::randomx_reference_vector
@@ -76,6 +77,7 @@ jobs:
           } finally {
             if (!$wallet.HasExited) { $wallet.Kill(); $wallet.WaitForExit() }
           }
+          python tests/native_smoke.py "$exe"
       - name: Validate the macOS application bundle and launch the wallet
         if: runner.os == 'macOS'
         run: |

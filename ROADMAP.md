@@ -111,6 +111,8 @@ Windows Server 2022 x64 and macOS 15 on Apple silicon both built the three relea
 
 A local consensus test verified delayed RandomX key changes for two competing header histories through height 4,161. It checked the first three rotation boundaries and the surrounding heights on each branch. This test uses header fixtures. The live VM ledger is at block 48.
 
+The desktop wallet also built as a Windows x64 MSI and a macOS Apple silicon application bundle. On Windows the test extracted the MSI and launched the packaged executable until its window appeared. On macOS the bundle metadata passed validation and the wallet process stayed running through its ten-second launch check. The Linux Debian package also rebuilt locally. The Windows and macOS checks cover packaging and startup. Downloadable signed installers and native wallet interaction tests on those platforms remain open. [Native desktop build and launch logs](https://github.com/jameskubisiak8-afk/orvethium/actions/runs/48994267081)
+
 ## Next engineering milestone
 
-Review both observation windows for missed samples, tip agreement and storage changes. The next network milestone is a WAN test on separate physical machines. Independent wallet and node security review and Windows and macOS release packaging remain open. Production launch requires independent security review, legal review and explicit approval.
+Review both observation windows for missed samples, tip agreement and storage changes. The next network milestone is a WAN test on separate physical machines. Independent wallet and node security review, Windows and macOS wallet interaction tests, and distribution of signed desktop installers remain open. Production launch requires independent security review, legal review and explicit approval.

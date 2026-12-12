@@ -76,6 +76,8 @@ npm run tauri dev
 
 To build a Linux Debian package, run `npm run tauri build -- --bundles deb`. Use the packaged desktop app or the CLI with the same encrypted vault format.
 
+From `wallet/desktop`, use `npm ci` and then `npm run tauri build -- --bundles msi -- --locked` on Windows or `npm run tauri build -- --bundles app -- --locked` on macOS. The output is under `src-tauri/target/release/bundle/`. The manual **Native testnet verification** workflow checks these packages with the `desktop` option. The `cli` option verifies signed testnet block replay on both platforms.
+
 ## Integration test
 
 From the repository root, run the following with Python 3 and the debug binaries built above. The flag explicitly enables two foreground, single-thread test blocks. The three nodes, temporary wallets and miner sessions are cleaned up when the test exits.

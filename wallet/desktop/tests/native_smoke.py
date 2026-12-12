@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Exercise the packaged Linux webview using an isolated, disposable wallet."""
+"""Exercise the packaged native webview using a disposable wallet."""
 import argparse
 import json
 import os
 from pathlib import Path
 import runpy
 import secrets
+import shutil
 import signal
 import socket
 import subprocess
@@ -20,10 +21,24 @@ def smoke(binary, temp, binaries):
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
     env = os.environ.copy()
-    env.update(TAURI_WEBVIEW_AUTOMATION="true", XDG_DATA_HOME=str(temp / "data"),
-               XDG_CACHE_HOME=str(temp / "cache"), XDG_CONFIG_HOME=str(temp / "config"))
-    driver = subprocess.Popen(["WebKitWebDriver", "--host=127.0.0.1", f"--port={port}"],
-                              env=env, start_new_session=True)
+    windows = os.name == "nt"
+    if windows:
+        # Windows resolves the vault via a known folder outside the temp directory.
+        # Only use an empty profile on an ephemeral hosted test machine.
+        data = Path(env["APPDATA"]) / "org.orvethium.testnet.wallet"
+        if env.get("RUNNER_ENVIRONMENT") != "github-hosted" or (data / "testnet.orvw").exists():
+            raise RuntimeError("Windows wallet interaction test needs a clean hosted runner")
+        env["WEBVIEW2_USER_DATA_FOLDER"] = str(temp / "webview")
+        executable = shutil.which("msedgedriver") or str(Path(env["EdgeWebDriver"]) / "msedgedriver.exe")
+        args = [executable, f"--port={port}"]
+        caps = {"browserName": "webview2", "ms:edgeOptions": {"binary": str(binary)}}
+    else:
+        data = temp / "data"
+        env.update(TAURI_WEBVIEW_AUTOMATION="true", XDG_DATA_HOME=str(data),
+                   XDG_CACHE_HOME=str(temp / "cache"), XDG_CONFIG_HOME=str(temp / "config"))
+        args = ["WebKitWebDriver", "--host=127.0.0.1", f"--port={port}"]
+        caps = {"webkitgtk:browserOptions": {"binary": str(binary), "args": []}}
+    driver = subprocess.Popen(args, env=env, start_new_session=not windows)
     base = f"http://127.0.0.1:{port}"
 
     def request(path, payload=None, method=None):
@@ -46,9 +61,7 @@ def smoke(binary, temp, binaries):
                 if driver.poll() is not None or time.monotonic() > deadline:
                     raise
                 time.sleep(0.15)
-        session = request("/session", {"capabilities": {"alwaysMatch": {
-            "webkitgtk:browserOptions": {"binary": str(binary), "args": []}
-        }}})["sessionId"]
+        session = request("/session", {"capabilities": {"alwaysMatch": caps}})["sessionId"]
         path = f"/session/{session}"
 
         def js(script, args=None):
@@ -150,12 +163,10 @@ def smoke(binary, temp, binaries):
         request(path, method="DELETE")
 
         # Reopen as a fresh installation with only the saved backup.
-        vault, = (temp / "data").rglob("testnet.orvw")
+        vault, = data.rglob("testnet.orvw")
         assert vault.read_bytes() == backup.read_bytes()
         vault.unlink()
-        session = request("/session", {"capabilities": {"alwaysMatch": {
-            "webkitgtk:browserOptions": {"binary": str(binary), "args": []}
-        }}})["sessionId"]
+        session = request("/session", {"capabilities": {"alwaysMatch": caps}})["sessionId"]
         path = f"/session/{session}"
         wait("return document.querySelector('h1')?.textContent === 'Create your wallet'")
         click("Restore from backup")
@@ -176,11 +187,17 @@ def smoke(binary, temp, binaries):
         if node:
             node.stop()
         if driver.poll() is None:
-            os.killpg(driver.pid, signal.SIGTERM)
+            if windows:
+                driver.terminate()
+            else:
+                os.killpg(driver.pid, signal.SIGTERM)
             try:
                 driver.wait(timeout=5)
             except subprocess.TimeoutExpired:
-                os.killpg(driver.pid, signal.SIGKILL)
+                if windows:
+                    driver.kill()
+                else:
+                    os.killpg(driver.pid, signal.SIGKILL)
                 driver.wait()
 
 
