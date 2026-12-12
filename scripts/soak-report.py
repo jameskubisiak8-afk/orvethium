@@ -12,21 +12,29 @@ def render(summary):
     lines = [
         f"The observation window ended at {summary['ended_utc']} after {duration:.2f} wall-clock hours. "
         f"The monitor recorded {summary['sample_slots']} of {summary['expected_slots']} scheduled samples. "
-        f"{len(summary['error_slots'])} samples reported errors.",
+        f"{len(summary['missing_slots'])} scheduled samples were missed and "
+        f"{len(summary['error_slots'])} recorded samples reported errors.",
         "",
-        "| Guest | Final observed height | Live SQLite growth during the window |",
-        "| --- | ---: | ---: |",
+        "| Guest | Final height | Live SQLite at start | Live SQLite at end | Change |",
+        "| --- | ---: | ---: | ---: | ---: |",
     ]
     for host in ("A", "B"):
-        height = summary["final"].get(host, {}).get("height", "Unavailable")
+        final = summary["final"].get(host, {})
+        height = final.get("height", "Unavailable")
+        first = summary["baseline"][host]["storage"]["total_bytes"]
+        last = final.get("storage", {}).get("total_bytes")
+        final_size = "Unavailable" if last is None else f"{last:,} bytes"
         growth = summary["live_storage_growth_bytes"].get(host, {}).get("total_bytes")
         change = "Unavailable" if growth is None else f"{growth:+,} bytes"
-        lines.append(f"| {host} | {height} | {change} |")
+        lines.append(f"| {host} | {height} | {first:,} bytes | {final_size} | {change} |")
     outcome = "passed" if summary["complete"] else "incomplete or interrupted"
     final = "agreed" if summary["converged_at_end"] else "did not verify convergence"
     lines += ["", f"The sampled window was {outcome}. The two peers {final} at the final sample. "
               f"Peer loss occurred in {len(summary['disconnected_slots'])} observed samples and "
               f"tip divergence in {len(summary['divergent_slots'])}."]
+    if summary["converged_at_end"]:
+        lines.append(f"Both nodes reported block `{summary['final']['A']['tip_hash']}` "
+                     f"and an issued supply of {summary['final']['A']['circulating_veth']:,} Veth.")
     return lines
 
 

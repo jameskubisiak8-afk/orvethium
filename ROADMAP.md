@@ -88,6 +88,21 @@ The same two peers started a separate observation window at **9:44:30 a.m. Centr
 
 Two additional isolated node processes on the same VMs replayed previously mined branches from genesis. A reached three blocks while B independently confirmed a payment of 1.25 ORVM on a two-block branch. When B connected to A, it adopted A's higher-work branch. Both then showed zero for the losing recipient, 1.25 ORVM for the winning recipient, 30 ORVM issued and an empty pending pool. B retained those results after restarting with its peer disconnected. The block-48 nodes continued running on separate databases and ports. [Before, after and restart measurements](docs/soaks/2026-12-12/competing-branches.json)
 
+### Six successive network partitions · December 12
+
+Two additional test nodes stayed running across six cuts of their private peer link on the same VMs. At the first cut they built different branches from genesis using public signed blocks. On reconnection A switched to B's two-block branch. During the next cut A extended the other branch to three blocks. On reconnect B switched to A's branch, reversed a payment of 1.25 ORVM and credited the winning branch's recipient with 1.25 ORVM. Both pending transaction pools were empty.
+
+| Reconnection | Agreed height | Seconds from restoring the link to observing agreement |
+| ---: | ---: | ---: |
+| 1 | 2 | 15.239 |
+| 2 | 3 | 13.912 |
+| 3 | 8 | 15.177 |
+| 4 | 16 | 16.502 |
+| 5 | 32 | 18.934 |
+| 6 | 48 | 27.505 |
+
+For the last four cuts, the nodes alternated accepting existing blocks while disconnected. No test node restarted. At every recovery both retained the original peer identities, agreed on the tip, reported the expected issued supply and showed matching recipient balances. At height 48 the winning recipient held 6.25 ORVM. This test took about two minutes on one physical workstation. [Per-round measurements](docs/soaks/2026-12-12/repeated-partitions.json)
+
 ## Next engineering milestone
 
-Review both observation windows for missed samples, tip agreement and storage changes. Next network milestones are a longer competing-branch test across repeated partitions and a WAN test on separate physical machines. Independent wallet and node security review and Windows and macOS release packaging remain open. Production launch requires independent security review, legal review and explicit approval.
+Review both observation windows for missed samples, tip agreement and storage changes. The next network milestone is a WAN test on separate physical machines. Independent wallet and node security review and Windows and macOS release packaging remain open. Production launch requires independent security review, legal review and explicit approval.
