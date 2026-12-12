@@ -84,6 +84,8 @@ On each VM, a checksum-verified copy of the live database and write-ahead log pa
 
 The same two peers started a separate observation window at **9:44:30 a.m. Central on December 12**, scheduled to end **9:44:30 a.m. Central on December 13**. The controller samples both nodes every five minutes. At fixed height 48 it checks the fixture hash, issued supply, peer identities, connectivity and live database sizes. Mining is off. Hosting and services cost $0. The first sample showed both peers connected and matching. [Opening sample](docs/soaks/2026-12-12/fresh-run-start.json)
 
+At **11:14 a.m. Central on December 12**, both VMs matched at block 48 in all 19 scheduled checks so far, including the period when the separate GitHub runner connected. The monitor recorded no missing samples or errors over these first 90 minutes.
+
 <!-- orvethium-soak-pending:20261212T154430Z -->
 
 ### Competing-branch recovery · December 12
@@ -117,10 +119,10 @@ The desktop wallet also built as a Windows x64 MSI and a macOS Apple silicon app
 
 The test uses a fresh node on a standard public-repository GitHub runner and a separate block-48 source on the workstation. Only the Orvethium peer connection crosses the private Tailscale network. The runner starts at genesis, checks the block hash, issued supply and recipient balance after syncing, interrupts the peer link, and verifies the ledger again after reconnecting. Both original 24-hour observation jobs keep their own data and schedules.
 
-On December 12 the local rehearsal reached block 48, confirmed the 6.25 ORVM recipient balance, and reconnected in 13.036 seconds. The cross-network measurement requires a separate GitHub run after Tailscale authorization. [Runner workflow](.github/workflows/wan-test.yml)
+On December 12 the local rehearsal reached block 48, confirmed the 6.25 ORVM recipient balance, and reconnected in 13.036 seconds. The subsequent GitHub run used a newly authorized peer. [Runner workflow](.github/workflows/wan-test.yml)
 
 The GitHub-hosted Ubuntu follower synced from empty genesis to block 48 in 48.300 s. After 8.002 s of observed isolation it reconnected in 14.056 s. Both nodes agreed on `ac748255f444cc0d284f786f5b240831dff13863011c353d407f7be8281bda2f`, 480 ORVM issued and a 6.25 ORVM test-recipient balance. The source sampling did not independently capture all three connection transitions. The peers used a private Tailscale connection between the workstation and GitHub. The run used existing signed blocks and a free standard runner. [GitHub Actions run](https://github.com/jameskubisiak8-afk/orvethium/actions/runs/49002250224)
 
 ## Next engineering milestone
 
-Review both observation windows for missed samples, tip agreement and storage changes. The next network milestone is a WAN test on separate physical machines. Independent wallet and node security review, macOS wallet interaction tests, and distribution of signed desktop installers remain open. Production launch requires independent security review, legal review and explicit approval.
+The workstation and GitHub runner have verified cross-network sync and reconnection. Next, review the completed observation windows for missed samples, tip agreement and storage changes. Independent wallet and node security review, macOS wallet interaction tests, and distribution of signed desktop installers remain open. Production launch requires independent security review, legal review and explicit approval.
