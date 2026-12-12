@@ -77,6 +77,19 @@ jobs:
           } finally {
             if (!$wallet.HasExited) { $wallet.Kill(); $wallet.WaitForExit() }
           }
+          $runtime = Get-ChildItem "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application\*\msedgewebview2.exe" |
+            Sort-Object { [version]$_.VersionInfo.FileVersion } -Descending | Select-Object -First 1
+          $version = [version]$runtime.VersionInfo.FileVersion
+          $driverDir = Join-Path $env:RUNNER_TEMP 'wallet-webdriver'
+          $archive = "$driverDir.zip"
+          Invoke-WebRequest "https://msedgedriver.microsoft.com/$version/edgedriver_win64.zip" -OutFile $archive
+          Expand-Archive $archive $driverDir
+          $driver = Join-Path $driverDir 'msedgedriver.exe'
+          $signature = Get-AuthenticodeSignature $driver
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
+            throw "Unverified WebView2 driver"
+          }
+          $env:PATH = "$driverDir;$env:PATH"
           python tests/native_smoke.py "$exe"
       - name: Validate the macOS application bundle and launch the wallet
         if: runner.os == 'macOS'
