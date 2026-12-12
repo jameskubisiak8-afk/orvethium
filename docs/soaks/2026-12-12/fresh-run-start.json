@@ -1,0 +1,46 @@
+{
+  "errors": {},
+  "observations": {
+    "A": {
+      "circulating_veth": 48000000000,
+      "connected_peers": 1,
+      "height": 48,
+      "mode": "live",
+      "peer_id": "12D3KooWDeanvJMRnJHGH4BEaVEniAi2CFenn8h76zu8Cg8j82pP",
+      "peers": [
+        "12D3KooWSdVcSNfEQB8dhqS9Y58QnRr9B1DafyRP46cRidH6V2W9"
+      ],
+      "storage": {
+        "allocated_bytes": 294912,
+        "db_bytes": 40960,
+        "shm_bytes": 32768,
+        "total_bytes": 288000,
+        "wal_bytes": 214272
+      },
+      "tip_hash": "ac748255f444cc0d284f786f5b240831dff13863011c353d407f7be8281bda2f",
+      "utc": "2026-12-12T15:44:30.578+00:00"
+    },
+    "B": {
+      "circulating_veth": 48000000000,
+      "connected_peers": 1,
+      "height": 48,
+      "mode": "live",
+      "peer_id": "12D3KooWSdVcSNfEQB8dhqS9Y58QnRr9B1DafyRP46cRidH6V2W9",
+      "peers": [
+        "12D3KooWDeanvJMRnJHGH4BEaVEniAi2CFenn8h76zu8Cg8j82pP"
+      ],
+      "storage": {
+        "allocated_bytes": 294912,
+        "db_bytes": 40960,
+        "shm_bytes": 32768,
+        "total_bytes": 288000,
+        "wal_bytes": 214272
+      },
+      "tip_hash": "ac748255f444cc0d284f786f5b240831dff13863011c353d407f7be8281bda2f",
+      "utc": "2026-12-12T15:44:30.703+00:00"
+    }
+  },
+  "receipts": [],
+  "slot": 0,
+  "utc": "2026-12-12T15:44:30.825+00:00"
+}

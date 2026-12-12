@@ -1,0 +1,82 @@
+{
+  "utc": "2026-12-12T15:45:28.375624+00:00",
+  "before": {
+    "A": {
+      "circulating_veth": 3000000000,
+      "connected_peers": 0,
+      "difficulty": 4,
+      "estimated_halving_seconds": 62999880,
+      "hashrate_hs": 0.06666666666666667,
+      "height": 3,
+      "mempool_count": 0,
+      "network": "Orvethium Experimental Testnet",
+      "next_halving_height": 1050001,
+      "peer_id": "12D3KooWBBJYn7pXNmhSjsPT8y51KBJQUmixMMb3AsUDJF683bFk",
+      "tip_hash": "3b9a8f01705de95acec229de93b8119beb19476d198fa199148895f7f8ae99fa",
+      "losing_recipient_veth": 0,
+      "winning_recipient_veth": 125000000
+    },
+    "B": {
+      "circulating_veth": 2000000000,
+      "connected_peers": 0,
+      "difficulty": 4,
+      "estimated_halving_seconds": 62999940,
+      "hashrate_hs": 0.23529411764705882,
+      "height": 2,
+      "mempool_count": 0,
+      "network": "Orvethium Experimental Testnet",
+      "next_halving_height": 1050001,
+      "peer_id": "12D3KooWEsqihjB485v3Az2Pvsp2rm5UHtZYGyQr25bmzjfPEcEG",
+      "tip_hash": "06b8a7ba45a3fe3a6132038acfaf709a8cb4d1eef097ae7efd949d43a5c477b1",
+      "losing_recipient_veth": 125000000,
+      "winning_recipient_veth": 0
+    }
+  },
+  "after": {
+    "A": {
+      "circulating_veth": 3000000000,
+      "connected_peers": 1,
+      "difficulty": 4,
+      "estimated_halving_seconds": 62999880,
+      "hashrate_hs": 0.06666666666666667,
+      "height": 3,
+      "mempool_count": 0,
+      "network": "Orvethium Experimental Testnet",
+      "next_halving_height": 1050001,
+      "peer_id": "12D3KooWBBJYn7pXNmhSjsPT8y51KBJQUmixMMb3AsUDJF683bFk",
+      "tip_hash": "3b9a8f01705de95acec229de93b8119beb19476d198fa199148895f7f8ae99fa",
+      "losing_recipient_veth": 0,
+      "winning_recipient_veth": 125000000
+    },
+    "B": {
+      "circulating_veth": 3000000000,
+      "connected_peers": 1,
+      "difficulty": 4,
+      "estimated_halving_seconds": 62999880,
+      "hashrate_hs": 0.06666666666666667,
+      "height": 3,
+      "mempool_count": 0,
+      "network": "Orvethium Experimental Testnet",
+      "next_halving_height": 1050001,
+      "peer_id": "12D3KooWEsqihjB485v3Az2Pvsp2rm5UHtZYGyQr25bmzjfPEcEG",
+      "tip_hash": "3b9a8f01705de95acec229de93b8119beb19476d198fa199148895f7f8ae99fa",
+      "losing_recipient_veth": 0,
+      "winning_recipient_veth": 125000000
+    }
+  },
+  "reopened_B": {
+    "circulating_veth": 3000000000,
+    "connected_peers": 0,
+    "difficulty": 4,
+    "estimated_halving_seconds": 62999880,
+    "hashrate_hs": 0.06666666666666667,
+    "height": 3,
+    "mempool_count": 0,
+    "network": "Orvethium Experimental Testnet",
+    "next_halving_height": 1050001,
+    "peer_id": "12D3KooWEsqihjB485v3Az2Pvsp2rm5UHtZYGyQr25bmzjfPEcEG",
+    "tip_hash": "3b9a8f01705de95acec229de93b8119beb19476d198fa199148895f7f8ae99fa",
+    "losing_recipient_veth": 0,
+    "winning_recipient_veth": 125000000
+  }
+}

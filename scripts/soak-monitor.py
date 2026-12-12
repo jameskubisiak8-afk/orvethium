@@ -112,7 +112,7 @@ def run(args):
     hashes = {int(k): h for k, h in meta["hashes_by_height"].items()}
     hashes[0] = meta["genesis"]
     start, end = args.start_height, args.end_height
-    require(0 <= start < end <= min(meta["blocks"], 1_050_000), "requested bounds outside the initial subsidy era or corpus")
+    require(0 <= start <= end <= min(meta["blocks"], 1_050_000), "requested bounds outside the initial subsidy era or corpus")
     require(0 < args.sample_seconds <= min(300, args.duration_seconds), "choose a sampling interval of 1 to 300 seconds")
     require(args.duration_seconds >= (end - start + 1) * args.sample_seconds, "allow one sampling interval per block and a catch-up interval")
     for height in range(start + 1, end + 1):
@@ -156,7 +156,7 @@ def run(args):
                     invalid.append(host)
             receipts = []
             due = min(end, start + int(elapsed * (end - start + 1) // args.duration_seconds))
-            if slot < final_slot and "A" in observations and not invalid:
+            if start < end and slot < final_slot and "A" in observations and not invalid:
                 try:
                     for height in range(observations["A"]["height"] + 1, due + 1):
                         receipt = remote(cfg, "A", SUBMIT, blocks[height])

@@ -87,6 +87,38 @@ def run(args, stdin=None):
     return p.stdout.strip()
 
 
+def verify_competing_branch(directory, binary, follower, losing_recipient):
+    """Reconnect the stopped height-two follower to an isolated higher-work peer."""
+    fixture = ROOT / "tests/fixtures/soak-v1"
+    winner = json.loads((fixture / "metadata.json").read_text())["hashes_by_height"]["3"]
+    branch = [json.loads(line) for line in (fixture / "blocks.jsonl").read_text().splitlines()[:3]]
+    payment = branch[1]["transactions"][0]["outputs"][0]
+    assert payment["address"] != losing_recipient
+    leader = Node(binary, directory, "competing")
+    try:
+        leader.start()
+        for block in branch:
+            assert leader.api("block", block)["on_active_chain"]
+        assert leader.api("status")["tip_hash"] == winner
+        follower.start(leader.multiaddr)
+        eventually(lambda: follower.api("status"), lambda s: s["tip_hash"] == winner, "branch switch")
+
+        def verify_ledger():
+            status = follower.api("status")
+            assert status["tip_hash"] == winner and status["circulating_veth"] == 3_000_000_000
+            assert status["mempool_count"] == 0
+            assert follower.api("address/" + losing_recipient)["balance_veth"] == 0
+            assert follower.api("address/" + payment["address"])["balance_veth"] == payment["value"]
+
+        verify_ledger()
+        follower.stop()
+        follower.start()
+        verify_ledger()
+        print("Competing-branch sync, balance rollback, pending pool and restart passed.")
+    finally:
+        leader.stop()
+
+
 def three_node_test(directory, binaries, export_ledger, replay):
     node, miner, wallet = [binaries / ("orvethium-" + x) for x in ("node", "miner", "wallet")]
     a, b, c = nodes = [Node(node, directory, name) for name in ("a", "b", "c")]
@@ -179,6 +211,10 @@ def three_node_test(directory, binaries, export_ledger, replay):
             print(f"Verified public ledger exported to {export_ledger}")
         print(f"Three nodes agreed at height 2 on {final['tip_hash']}. Recipient balance 1.25000000 ORVM.")
         print("Confirmed transaction, explorer search, restart replay, and corruption rejection passed.")
+        if replay:
+            a.stop()
+            b.stop()
+            verify_competing_branch(directory, node, c, recipient)
     finally:
         for n in reversed(nodes):
             n.stop()

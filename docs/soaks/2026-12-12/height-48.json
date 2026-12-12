@@ -1,0 +1,92 @@
+{
+  "baseline": {
+    "A": {
+      "circulating_veth": 32000000000,
+      "connected_peers": 1,
+      "height": 32,
+      "mode": "live",
+      "peer_id": "12D3KooWDeanvJMRnJHGH4BEaVEniAi2CFenn8h76zu8Cg8j82pP",
+      "peers": [
+        "12D3KooWSdVcSNfEQB8dhqS9Y58QnRr9B1DafyRP46cRidH6V2W9"
+      ],
+      "storage": {
+        "allocated_bytes": 73728,
+        "db_bytes": 40960,
+        "shm_bytes": 32768,
+        "total_bytes": 73728,
+        "wal_bytes": 0
+      },
+      "tip_hash": "8bab2049ebc878faaf423fcb1747ee2e44c66c63c5ca4ec7af692fa573ba8385",
+      "utc": "2026-12-11T22:10:43.537+00:00"
+    },
+    "B": {
+      "circulating_veth": 32000000000,
+      "connected_peers": 1,
+      "height": 32,
+      "mode": "live",
+      "peer_id": "12D3KooWSdVcSNfEQB8dhqS9Y58QnRr9B1DafyRP46cRidH6V2W9",
+      "peers": [
+        "12D3KooWDeanvJMRnJHGH4BEaVEniAi2CFenn8h76zu8Cg8j82pP"
+      ],
+      "storage": {
+        "allocated_bytes": 73728,
+        "db_bytes": 40960,
+        "shm_bytes": 32768,
+        "total_bytes": 73728,
+        "wal_bytes": 0
+      },
+      "tip_hash": "8bab2049ebc878faaf423fcb1747ee2e44c66c63c5ca4ec7af692fa573ba8385",
+      "utc": "2026-12-11T22:10:44.631+00:00"
+    }
+  },
+  "blocks_submitted_to_A": [
+    45,
+    46,
+    47,
+    48
+  ],
+  "final": {
+    "A": {
+      "circulating_veth": 48000000000,
+      "connected_peers": 1,
+      "height": 48,
+      "mode": "live",
+      "peer_id": "12D3KooWDeanvJMRnJHGH4BEaVEniAi2CFenn8h76zu8Cg8j82pP",
+      "peers": [
+        "12D3KooWSdVcSNfEQB8dhqS9Y58QnRr9B1DafyRP46cRidH6V2W9"
+      ],
+      "storage": {
+        "allocated_bytes": 294912,
+        "db_bytes": 40960,
+        "shm_bytes": 32768,
+        "total_bytes": 288000,
+        "wal_bytes": 214272
+      },
+      "tip_hash": "ac748255f444cc0d284f786f5b240831dff13863011c353d407f7be8281bda2f",
+      "utc": "2026-12-12T15:44:04.899+00:00"
+    },
+    "B": {
+      "circulating_veth": 48000000000,
+      "connected_peers": 1,
+      "height": 48,
+      "mode": "live",
+      "peer_id": "12D3KooWSdVcSNfEQB8dhqS9Y58QnRr9B1DafyRP46cRidH6V2W9",
+      "peers": [
+        "12D3KooWDeanvJMRnJHGH4BEaVEniAi2CFenn8h76zu8Cg8j82pP"
+      ],
+      "storage": {
+        "allocated_bytes": 294912,
+        "db_bytes": 40960,
+        "shm_bytes": 32768,
+        "total_bytes": 288000,
+        "wal_bytes": 214272
+      },
+      "tip_hash": "ac748255f444cc0d284f786f5b240831dff13863011c353d407f7be8281bda2f",
+      "utc": "2026-12-12T15:44:05.017+00:00"
+    }
+  },
+  "live_storage_growth_bytes": {
+    "A": 214272,
+    "B": 214272
+  }
+}

@@ -66,6 +66,28 @@ On the test workstation, samples are under `.build/soak/results/24h/samples/`. A
 
 <!-- orvethium-soak-pending:20261211T221045Z -->
 
+### Block 48 verification · December 12
+
+After the restart, A received the last four previously mined blocks early. B obtained them from A over the private peer link. Both retained their original peer identities, reported 480 ORVM issued, and matched the fixture's block 48 hash `ac748255f444cc0d284f786f5b240831dff13863011c353d407f7be8281bda2f`. The original monitoring window remains on its December 12 schedule.
+
+| Live SQLite bytes per node | A | B |
+| --- | ---: | ---: |
+| Height 32, after checkpoint | 73,728 | 73,728 |
+| Height 48 | 288,000 | 288,000 |
+| Growth over 16 blocks | +214,272 | +214,272 |
+
+At height 48 each node held 40,960 bytes in the main database, 214,272 in the write-ahead log and 32,768 in shared memory. Checkpoint timing affects these totals. [Timestamped measurements on both VMs](docs/soaks/2026-12-12/height-48.json)
+
+### Fresh 24-hour run at block 48
+
+The same two peers started a separate observation window at **9:44:30 a.m. Central on December 12**, scheduled to end **9:44:30 a.m. Central on December 13**. The controller samples both nodes every five minutes. At fixed height 48 it checks the fixture hash, issued supply, peer identities, connectivity and live database sizes. Mining is off. Hosting and services cost $0. The first sample showed both peers connected and matching. [Opening sample](docs/soaks/2026-12-12/fresh-run-start.json)
+
+<!-- orvethium-soak-pending:20261212T154430Z -->
+
+### Competing-branch recovery · December 12
+
+Two additional isolated node processes on the same VMs replayed previously mined branches from genesis. A reached three blocks while B independently confirmed a payment of 1.25 ORVM on a two-block branch. When B connected to A, it adopted A's higher-work branch. Both then showed zero for the losing recipient, 1.25 ORVM for the winning recipient, 30 ORVM issued and an empty pending pool. B retained those results after restarting with its peer disconnected. The block-48 nodes continued running on separate databases and ports. [Before, after and restart measurements](docs/soaks/2026-12-12/competing-branches.json)
+
 ## Next engineering milestone
 
-Review the completed observation window, including any missed samples and the height-48 storage delta. A multi-machine WAN test and a competing-branch reorganization soak remain open. Independent wallet and node threat-model review and Windows and macOS release packaging also remain open. Production launch requires independent security review, legal review and explicit approval.
+Review both observation windows for missed samples, tip agreement and storage changes. Next network milestones are a longer competing-branch test across repeated partitions and a WAN test on separate physical machines. Independent wallet and node security review and Windows and macOS release packaging remain open. Production launch requires independent security review, legal review and explicit approval.
