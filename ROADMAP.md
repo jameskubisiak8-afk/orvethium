@@ -78,6 +78,8 @@ After the restart, A received the last four previously mined blocks early. B obt
 
 At height 48 each node held 40,960 bytes in the main database, 214,272 in the write-ahead log and 32,768 in shared memory. Checkpoint timing affects these totals. [Timestamped measurements on both VMs](docs/soaks/2026-12-12/height-48.json)
 
+On each VM, a checksum-verified copy of the live database and write-ahead log passed SQLite's integrity check and reopened at the expected block 48. After checkpointing the copies, each main database measured **49,152 bytes (48 KiB)**, up **8,192 bytes** from height 32 and **28,672 bytes** from genesis. The 48 stored block bodies occupied **23,366 bytes**. Both live nodes stayed online. [Measurements from the checkpointed copies](docs/soaks/2026-12-12/checkpointed-copies.json)
+
 ### Fresh 24-hour run at block 48
 
 The same two peers started a separate observation window at **9:44:30 a.m. Central on December 12**, scheduled to end **9:44:30 a.m. Central on December 13**. The controller samples both nodes every five minutes. At fixed height 48 it checks the fixture hash, issued supply, peer identities, connectivity and live database sizes. Mining is off. Hosting and services cost $0. The first sample showed both peers connected and matching. [Opening sample](docs/soaks/2026-12-12/fresh-run-start.json)

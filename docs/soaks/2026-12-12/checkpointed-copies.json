@@ -1,0 +1,47 @@
+{
+  "method": "On each VM, copied the quiescent main database and write-ahead log from the running height-48 node, verified both files in source and copy against their SHA-256 checksums, then integrity-checked and checkpointed the copy.",
+  "guests": {
+    "A": {
+      "block_body_bytes": 23366,
+      "freelist_pages": 0,
+      "genesis_hash": "92807ac79a09d82953a84a4b683bd0bb84cc01f6dcda46c5539b3b9ee57560f1",
+      "height": 48,
+      "integrity": "ok",
+      "mode": "cold",
+      "network": "orvethium-testnet-v1",
+      "page_count": 12,
+      "page_size": 4096,
+      "storage": {
+        "allocated_bytes": 49152,
+        "db_bytes": 49152,
+        "shm_bytes": 0,
+        "total_bytes": 49152,
+        "wal_bytes": 0
+      },
+      "stored_blocks": 48,
+      "tip_hash": "ac748255f444cc0d284f786f5b240831dff13863011c353d407f7be8281bda2f",
+      "utc": "2026-12-12T15:55:23.213+00:00"
+    },
+    "B": {
+      "block_body_bytes": 23366,
+      "freelist_pages": 0,
+      "genesis_hash": "92807ac79a09d82953a84a4b683bd0bb84cc01f6dcda46c5539b3b9ee57560f1",
+      "height": 48,
+      "integrity": "ok",
+      "mode": "cold",
+      "network": "orvethium-testnet-v1",
+      "page_count": 12,
+      "page_size": 4096,
+      "storage": {
+        "allocated_bytes": 49152,
+        "db_bytes": 49152,
+        "shm_bytes": 0,
+        "total_bytes": 49152,
+        "wal_bytes": 0
+      },
+      "stored_blocks": 48,
+      "tip_hash": "ac748255f444cc0d284f786f5b240831dff13863011c353d407f7be8281bda2f",
+      "utc": "2026-12-12T15:55:23.455+00:00"
+    }
+  }
+}
