@@ -86,6 +86,8 @@ The same two peers started a separate observation window at **9:44:30 a.m. Centr
 
 At **11:14 a.m. Central on December 12**, both VMs matched at block 48 in all 19 scheduled checks so far, including the period when the separate GitHub runner connected. The monitor recorded no missing samples or errors over these first 90 minutes.
 
+**Interruption and recovery.** On December 12, the last sample before the gap was at **11:54:31 a.m. Central**. The workstation and both VM guests rebooted. At **3:46:03 p.m. Central** monitoring resumed on the original schedule, with 45 five-minute samples missing. Both nodes recovered their original peer identities and matched the expected block-48 hash with one peer and 288,000 live SQLite bytes each. This window can measure recovery and final storage, but it cannot establish uninterrupted 24-hour operation.
+
 <!-- orvethium-soak-pending:20261212T154430Z -->
 
 ### Competing-branch recovery · December 12
