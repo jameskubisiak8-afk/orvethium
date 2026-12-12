@@ -119,7 +119,7 @@ The test uses a fresh node on a standard public-repository GitHub runner and a s
 
 On December 12 the local rehearsal reached block 48, confirmed the 6.25 ORVM recipient balance, and reconnected in 13.036 seconds. The cross-network measurement requires a separate GitHub run after Tailscale authorization. [Runner workflow](.github/workflows/wan-test.yml)
 
-<!-- orvethium-wan-pending:20261212 -->
+The GitHub-hosted Ubuntu follower synced from empty genesis to block 48 in 48.300 s. After 8.002 s of observed isolation it reconnected in 14.056 s. Both nodes agreed on `ac748255f444cc0d284f786f5b240831dff13863011c353d407f7be8281bda2f`, 480 ORVM issued and a 6.25 ORVM test-recipient balance. The source sampling did not independently capture all three connection transitions. The peers used a private Tailscale connection between the workstation and GitHub. The run used existing signed blocks and a free standard runner. [GitHub Actions run](https://github.com/jameskubisiak8-afk/orvethium/actions/runs/49002250224)
 
 ## Next engineering milestone
 
