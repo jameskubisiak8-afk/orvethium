@@ -1,0 +1,62 @@
+name: Two-network testnet verification
+on:
+  workflow_dispatch:
+    inputs:
+      observation:
+        description: Unique identifier for this observation
+        required: true
+        type: string
+run-name: "WAN observation ${{ inputs.observation }}"
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the released node and private network client
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          asset=orvethium-cli-linux-x86_64.tar.gz
+          curl -fsSLO --retry 3 "https://github.com/jameskubisiak8-afk/orvethium/releases/download/v0.1.0-testnet.1/$asset"
+          echo "fe23be43737e55ee23ec7e381b345587f0233f914605065691a0cca89f089757  $asset" | sha256sum -c -
+          tar -xzf "$asset" orvethium-node
+          ./orvethium-node --version
+          curl -fsSL --retry 3 https://pkgs.tailscale.com/stable/ubuntu/noble.noarmor.gpg | sudo tee /usr/share/keyrings/tailscale-archive-keyring.gpg >/dev/null
+          echo 'deb [signed-by=/usr/share/keyrings/tailscale-archive-keyring.gpg] https://pkgs.tailscale.com/stable/ubuntu noble main' | sudo tee /etc/apt/sources.list.d/tailscale.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends tailscale socat
+      - name: Connect the temporary runner to the test peer
+        shell: bash
+        env:
+          ORVETHIUM_WAN_PEER: ${{ secrets.ORVETHIUM_WAN_PEER }}
+          ONE_USE_KEY: ${{ secrets.ORVETHIUM_WAN_ONCE }}
+        run: |
+          set -euo pipefail
+          test -n "$ONE_USE_KEY"
+          source_ip=$(python3 -c 'import os,runpy; print(runpy.run_path("scripts/wan-test.py")["source_address"](os.environ["ORVETHIUM_WAN_PEER"])[0])')
+          sudo iptables -I OUTPUT -o tailscale0 -j REJECT
+          sudo iptables -I OUTPUT -o tailscale0 -d "$source_ip" -p tcp --dport 18732 -j ACCEPT
+          sudo ip6tables -I OUTPUT -o tailscale0 -j REJECT
+          umask 077
+          keyfile=$(mktemp)
+          trap 'rm -f "$keyfile"' EXIT
+          printf '%s' "$ONE_USE_KEY" >"$keyfile"
+          unset ONE_USE_KEY
+          sudo tailscale up --auth-key="file:$keyfile" --hostname="orvethium-ci-$GITHUB_RUN_ID" --accept-routes=false --accept-dns=false --ssh=false --shields-up --timeout=60s
+          ip -4 route get "$source_ip" | grep -qw tailscale0
+      - name: Verify the remote ledger and reconnect over the peer link
+        env:
+          ORVETHIUM_WAN_PEER: ${{ secrets.ORVETHIUM_WAN_PEER }}
+        run: python3 scripts/wan-test.py --binary "$RUNNER_TEMP/orvethium-node"
+      - name: Disconnect the temporary runner
+        if: always()
+        run: |
+          if command -v tailscale >/dev/null; then sudo timeout 15 tailscale logout || true; fi

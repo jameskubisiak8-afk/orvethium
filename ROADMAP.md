@@ -113,6 +113,14 @@ A local consensus test verified delayed RandomX key changes for two competing he
 
 The desktop wallet also built as a Windows x64 MSI and a macOS Apple silicon application bundle. On Windows the test extracted the MSI and launched its wallet window. It created an encrypted wallet, displayed its receiving address and QR code, locked and unlocked it, then backed up and restored the same address using a preselected file path. The Linux package passed the same wallet interaction checks. On macOS the bundle metadata passed validation and the wallet process stayed running through its ten-second launch check. [Windows wallet and macOS startup logs](https://github.com/jameskubisiak8-afk/orvethium/actions/runs/48995614563)
 
+### Cross-network peer check
+
+The test uses a fresh node on a standard public-repository GitHub runner and a separate block-48 source on the workstation. Only the Orvethium peer connection crosses the private Tailscale network. The runner starts at genesis, checks the block hash, issued supply and recipient balance after syncing, interrupts the peer link, and verifies the ledger again after reconnecting. Both original 24-hour observation jobs keep their own data and schedules.
+
+On December 12 the local rehearsal reached block 48, confirmed the 6.25 ORVM recipient balance, and reconnected in 13.036 seconds. The cross-network measurement requires a separate GitHub run after Tailscale authorization. [Runner workflow](.github/workflows/wan-test.yml)
+
+<!-- orvethium-wan-pending:20261212 -->
+
 ## Next engineering milestone
 
 Review both observation windows for missed samples, tip agreement and storage changes. The next network milestone is a WAN test on separate physical machines. Independent wallet and node security review, macOS wallet interaction tests, and distribution of signed desktop installers remain open. Production launch requires independent security review, legal review and explicit approval.
