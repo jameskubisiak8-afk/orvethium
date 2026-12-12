@@ -64,7 +64,15 @@ On the test workstation, samples are under `.build/soak/results/24h/samples/`. A
 
 **December 12 recovery update.** Both nodes agreed in the first 19 five-minute samples, ending at 5:40 p.m. Central on December 11 at height 33. The next 190 scheduled samples are missing. Both VMs restarted from their existing disks and reconnected at height 33. Monitoring resumed at 9:40 a.m. Central on December 12. A then accepted the 11 scheduled blocks through height 44, and a direct check found both peers connected with the same block hash. This gap leaves uninterrupted 24-hour operation unverified.
 
-<!-- orvethium-soak-pending:20261211T221045Z -->
+The observation window ended at 2026-12-12T22:10:45.811+00:00 after 24.00 wall-clock hours. The monitor recorded 54 of 289 scheduled samples. 235 scheduled samples were missed and 0 recorded samples reported errors.
+
+| Guest | Final height | Live SQLite at start | Live SQLite at end | Change |
+| --- | ---: | ---: | ---: | ---: |
+| A | 48 | 73,728 bytes | 288,000 bytes | +214,272 bytes |
+| B | 48 | 73,728 bytes | 288,000 bytes | +214,272 bytes |
+
+The sampled window was incomplete or interrupted. The two peers agreed at the final sample. Peer loss occurred in 0 observed samples and tip divergence in 0.
+Both nodes reported block `ac748255f444cc0d284f786f5b240831dff13863011c353d407f7be8281bda2f` and an issued supply of 48,000,000,000 Veth.
 
 ### Block 48 verification · December 12
 
