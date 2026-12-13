@@ -96,7 +96,15 @@ At **11:14 a.m. Central on December 12**, both VMs matched at block 48 in all 19
 
 **Interruption and recovery.** On December 12, the last sample before the gap was at **11:54:31 a.m. Central**. The workstation and both VM guests rebooted. At **3:46:03 p.m. Central** monitoring resumed on the original schedule, with 45 five-minute samples missing. Both nodes recovered their original peer identities and matched the expected block-48 hash with one peer and 288,000 live SQLite bytes each. This window can measure recovery and final storage, but it cannot establish uninterrupted 24-hour operation.
 
-<!-- orvethium-soak-pending:20261212T154430Z -->
+The observation window ended at 2026-12-13T19:11:57.660+00:00 after 27.46 wall-clock hours. The monitor recorded 80 of 289 scheduled samples. 209 scheduled samples were missed and 0 recorded samples reported errors.
+
+| Guest | Final height | Live SQLite at start | Live SQLite at end | Change |
+| --- | ---: | ---: | ---: | ---: |
+| A | 48 | 288,000 bytes | 288,000 bytes | +0 bytes |
+| B | 48 | 288,000 bytes | 288,000 bytes | +0 bytes |
+
+The sampled window was incomplete or interrupted. The two peers agreed at the final sample. Peer loss occurred in 0 observed samples and tip divergence in 0.
+Both nodes reported block `ac748255f444cc0d284f786f5b240831dff13863011c353d407f7be8281bda2f` and an issued supply of 48,000,000,000 Veth.
 
 ### Competing-branch recovery · December 12
 
